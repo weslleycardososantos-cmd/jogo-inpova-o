@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brasileirão Manager</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 10% 10%, #087d36, transparent 30%),
+        radial-gradient(circle at 90% 20%, #064d28, transparent 30%),
+        linear-gradient(135deg, #020604, #05200f, #010604);
+}
+
+header {
+    text-align: center;
+    padding: 28px 15px;
+
+    background: rgba(0,0,0,.85);
+    border-bottom: 2px solid #22e66c;
+
+    box-shadow: 0 5px 30px rgba(0,0,0,.5);
+}
+
+header h1 {
+    font-size: 34px;
+    color: #4cff89;
+}
+
+header p {
+    margin-top: 8px;
+    color: #9bb5a5;
+}
+
+.container {
+    width: 94%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 0 50px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    border: 0;
+    padding: 12px 17px;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg,#28ed73,#0ca94a);
+    color: #021007;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30,240,100,.25);
+}
+
+.card {
+    background: rgba(5,20,12,.92);
+    border: 1px solid rgba(80,255,140,.13);
+    border-radius: 17px;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+}
+
+/* PARTIDA */
+
+.match {
+    text-align: center;
+    padding: 30px 15px;
+
+    background:
+        radial-gradient(circle,
+        rgba(25,130,65,.2),
+        transparent 60%);
+
+    border-radius: 15px;
+}
+
+.teams {
+    display: grid;
+    grid-template-columns: 1fr 150px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.team {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.score {
+    font-size: 48px;
+    font-weight: 900;
+    color: #58ff8c;
+}
+
+.minute {
+    margin-top: 15px;
+    color: #82ffa7;
+}
+
+#narracao {
+    margin-top: 20px;
+    height: 220px;
+    overflow-y: auto;
+
+    background: rgba(0,0,0,.5);
+    border-radius: 12px;
+    padding: 12px;
+
+    text-align: left;
+}
+
+.lance {
+    padding: 9px;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+
+    animation: aparecer .2s;
+}
+
+.lance strong {
+    color: #4cff88;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* TABELA */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+}
+
+th {
+    color: #8ca596;
+    font-size: 11px;
+    padding: 8px;
+}
+
+td {
+    padding: 11px 6px;
+    text-align: center;
+
+    background: rgba(255,255,255,.025);
+}
+
+td:nth-child(2) {
+    text-align: left;
+    font-weight: bold;
+}
+
+tr:hover td {
+    background: rgba(30,230,105,.08);
+}
+
+/* SELECT */
+
+select {
+    width: 100%;
+    padding: 13px;
+
+    border-radius: 9px;
+
+    background: #08160d;
+    color: white;
+
+    border: 1px solid #275e3b;
+}
+
+/* JOGADORES */
+
+.player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px;
+
+    margin-bottom: 6px;
+
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.05);
+
+    border-radius: 9px;
+
+    transition: .2s;
+}
+
+.player:hover {
+    transform: translateX(5px);
+    background: rgba(30,230,105,.08);
+}
+
+.rating {
+    color: #ffd84a;
+    font-weight: bold;
+}
+
+/* TITULOS */
+
+.trofeus {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+}
+
+.trofeu {
+    text-align: center;
+    padding: 15px;
+
+    background: rgba(255,215,60,.07);
+    border: 1px solid rgba(255,215,60,.2);
+
+    border-radius: 10px;
+}
+
+.trofeu strong {
+    display: block;
+    color: #ffd84a;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:850px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .teams {
+        grid-template-columns: 1fr;
+    }
+
+    .score {
+        font-size: 40px;
+    }
+
+    .team {
+        font-size: 19px;
+    }
+
+    .trofeus {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🇧🇷 Brasileirão Manager</h1>
+    <p>Gerencie seu clube e acompanhe as partidas</p>
+</header>
+
+<div class="container">
+
+    <div class="menu">
+
+        <button onclick="novaPartida()">
+            📅 Nova partida
+        </button>
+
+        <button onclick="rodarPartida()">
+            ▶️ Rodar partida
+        </button>
+
+        <button onclick="simularRodada()">
+            ⚡ Simular rodada
+        </button>
+
+        <button onclick="resetar()">
+            🔄 Resetar
+        </button>
+
+    </div>
+
+
+    <!-- PARTIDA -->
+
+    <div class="card">
+
+        <h2>⚽ Partida</h2>
+
+        <div class="match">
+
+            <div class="teams">
+
+                <div class="team" id="casa">
+                    Flamengo
+                </div>
+
+                <div class="score">
+
+                    <span id="golsCasa">0</span>
+
+                    ×
+
+                    <span id="golsFora">0</span>
+
+                </div>
+
+                <div class="team" id="fora">
+                    Palmeiras
+                </div>
+
+            </div>
+
+            <div class="minute">
+                ⏱️ <span id="minuto">0</span>'
+            </div>
+
+            <div id="narracao">
+                A partida está pronta para começar.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="grid">
+
+        <!-- TABELA -->
+
+        <div class="card">
+
+            <h2>🏆 Classificação</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>#</th>
+                        <th>Clube</th>
+                        <th>PTS</th>
+                        <th>J</th>
+                        <th>V</th>
+                        <th>E</th>
+                        <th>D</th>
+                        <th>SG</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="tabela"></tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- CLUBE -->
+
+        <div class="card">
+
+            <h2>👥 Clube</h2>
+
+            <select id="selecionarClube"
+                    onchange="mostrarClube()">
+            </select>
+
+            <div id="clubeInfo"
+                 style="margin-top:20px;">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ======================================================
+   CLUBES
+====================================================== */
+
+const clubes = [
+    "Flamengo",
+    "Palmeiras",
+    "Corinthians",
+    "São Paulo",
+    "Santos",
+    "Fluminense",
+    "Botafogo",
+    "Vasco",
+    "Atlético-MG",
+    "Cruzeiro",
+    "Grêmio",
+    "Internacional",
+    "Bahia",
+    "Fortaleza",
+    "Sport",
+    "Bragantino",
+    "Vitória",
+    "Ceará",
+    "Juventude",
+    "Athletico-PR"
+];
+
+
+/* ======================================================
+   FORÇA
+====================================================== */
+
+const forca = {
+
+    "Flamengo": 88,
+    "Palmeiras": 87,
+    "Atlético-MG": 84,
+    "Botafogo": 83,
+    "Fluminense": 81,
+    "São Paulo": 81,
+    "Internacional": 80,
+    "Grêmio": 79,
+    "Corinthians": 79,
+    "Cruzeiro": 78,
+    "Bahia": 77,
+    "Fortaleza": 77,
+    "Athletico-PR": 76,
+    "Bragantino": 75,
+    "Vasco": 74,
+    "Santos": 74,
+    "Ceará": 72,
+    "Sport": 70,
+    "Vitória": 69,
+    "Juventude": 68
+};
+
+
+/* ======================================================
+   ELENCOS
+====================================================== */
+
+const nomes = {
+
+"Flamengo": [
+    "Rossi",
+    "Wesley",
+    "Léo Pereira",
+    "Alex Sandro",
+    "Pulgar",
+    "Gerson",
+    "Arrascaeta",
+    "Bruno Henrique",
+    "Pedro"
+],
+
+"Palmeiras": [
+    "Weverton",
+    "Marcos Rocha",
+    "Murilo",
+    "Gustavo Gómez",
+    "Richard Ríos",
+    "Raphael Veiga",
+    "Zé Rafael",
+    "Felipe Anderson",
+    "Flaco López"
+],
+
+"Corinthians": [
+    "Hugo Souza",
+    "Fagner",
+    "Gustavo Henrique",
+    "Raniele",
+    "Maycon",
+    "Garro",
+    "Yuri Alberto",
+    "Memphis"
+],
+
+"São Paulo": [
+    "Rafael",
+    "Arboleda",
+    "Alan Franco",
+    "Welington",
+    "Lucas",
+    "Luiz Gustavo",
+    "Calleri",
+    "Luciano"
+],
+
+"Santos": [
+    "João Paulo",
+    "Gil",
+    "Joaquim",
+    "Diego Pituca",
+    "Alison",
+    "Otero",
+    "Giuliano",
+    "Willian"
+],
+
+"Fluminense": [
+    "Fábio",
+    "Thiago Silva",
+    "Samuel Xavier",
+    "André",
+    "Martinelli",
+    "Jhon Arias",
+    "John Kennedy",
+    "Everton"
+],
+
+"Botafogo": [
+    "John",
+    "Alexander Barboza",
+    "Marçal",
+    "Gregore",
+    "Eduardo",
+    "Savarino",
+    "Igor Jesus",
+    "Matheus Martins"
+],
+
+"Vasco": [
+    "Léo Jardim",
+    "Maicon",
+    "Lucas Piton",
+    "Jair",
+    "Payet",
+    "Philippe Coutinho",
+    "Vegetti"
+],
+
+"Atlético-MG": [
+    "Everson",
+    "Guilherme Arana",
+    "Junior Alonso",
+    "Otávio",
+    "Alan Franco",
+    "Hulk",
+    "Paulinho",
+    "Bernard"
+],
+
+"Cruzeiro": [
+    "Cássio",
+    "William",
+    "João Marcelo",
+    "Matheus Pereira",
+    "Lucas Silva",
+    "Kaio Jorge",
+    "Gabigol"
+],
+
+"Grêmio": [
+    "Marchesín",
+    "Kannemann",
+    "Reinaldo",
+    "Villasanti",
+    "Pepê",
+    "Cristaldo",
+    "Soteldo"
+],
+
+"Internacional": [
+    "Rochet",
+    "Mercado",
+    "Bernabei",
+    "Alan Patrick",
+    "Bruno Henrique",
+    "Wesley",
+    "Enner Valencia"
+],
+
+"Bahia": [
+    "Marcos Felipe",
+    "Arias",
+    "Kanu",
+    "Jean Lucas",
+    "Cauly",
+    "Everton Ribeiro",
+    "Luciano Rodríguez"
+],
+
+"Fortaleza": [
+    "João Ricardo",
+    "Brítez",
+    "Pedro Augusto",
+    "Pikachu",
+    "Calebe",
+    "Lucero",
+    "Marinho"
+],
+
+"Sport": [
+    "Caíque França",
+    "Felipe",
+    "Zé Roberto",
+    "Lucas Lima",
+    "Romarinho",
+    "Gustavo Coutinho"
+],
+
+"Bragantino": [
+    "Cleiton",
+    "Pedro Henrique",
+    "Jadsom",
+    "Lincoln",
+    "Helinho",
+    "Vitinho",
+    "Eduardo Sasha"
+],
+
+"Vitória": [
+    "Lucas Arcanjo",
+    "Matheuzinho",
+    "Lucas Esteves",
+    "Willian Oliveira",
+    "Osvaldo",
+    "Alerrandro"
+],
+
+"Ceará": [
+    "Richard",
+    "Matheus Bahia",
+    "Ramon Menezes",
+    "Lourenço",
+    "Saulo Mineiro",
+    "Erick Pulga"
+],
+
+"Juventude": [
+    "Gabriel",
+    "Danilo Boza",
+    "Jadson",
+    "Lucas Barbosa",
+    "Jean Carlos",
+    "Gilberto"
+],
+
+"Athletico-PR": [
+    "Mycael",
+    "Kaique Rocha",
+    "Esquivel",
+    "Fernandinho",
+    "Erick",
+    "Canobbio",
+    "Pablo"
+]
+
+};
+
+
+/* ======================================================
+   TÍTULOS
+====================================================== */
+
+const titulos = {
+
+"Flamengo": [8,3,5,1],
+"Palmeiras": [12,3,4,0],
+"Corinthians": [7,1,4,2],
+"São Paulo": [6,3,1,3],
+"Santos": [8,3,1,2],
+"Fluminense": [4,1,1,0],
+"Botafogo": [3,0,0,0],
+"Vasco": [4,1,1,0],
+"Atlético-MG": [3,1,2,0],
+"Cruzeiro": [4,2,6,0],
+"Grêmio": [2,3,5,1],
+"Internacional": [3,2,1,1],
+"Bahia": [2,0,0,0],
+"Fortaleza": [0,0,0,0],
+"Sport": [1,0,1,0],
+"Bragantino": [0,0,0,0],
+"Vitória": [0,0,0,0],
+"Ceará": [0,0,0,0],
+"Juventude": [0,0,0,0],
+"Athletico-PR": [1,0,1,0]
+
+};
+
+
+/* ======================================================
+   ESTADO
+====================================================== */
+
+let tabela = {};
+
+let partida = {
+    casa: "Flamengo",
+    fora: "Palmeiras",
+    golsCasa: 0,
+    golsFora: 0,
+    minuto: 0,
+    rodando: false
+};
+
+let intervalo = null;
+
+
+/* ======================================================
+   CRIAR TABELA
+====================================================== */
+
+function criarTabela() {
+
+    tabela = {};
+
+    clubes.forEach(clube => {
+
+        tabela[clube] = {
+            nome: clube,
+            pts: 0,
+            j: 0,
+            v: 0,
+            e: 0,
+            d: 0,
+            gp: 0,
+            gc: 0,
+            sg: 0
+        };
+
+    });
+
+}
+
+
+/* ======================================================
+   NOVA PARTIDA
+====================================================== */
+
+function novaPartida() {
+
+    if (intervalo) {
+        clearInterval(intervalo);
+        intervalo = null;
+    }
+
+    let casa =
+        clubes[Math.floor(Math.random() * clubes.length)];
+
+    let fora =
+        clubes[Math.floor(Math.random() * clubes.length)];
+
+    while (fora === casa) {
+        fora =
+            clubes[Math.floor(Math.random() * clubes.length)];
+    }
+
+    partida = {
+        casa: casa,
+        fora: fora,
+        golsCasa: 0,
+        golsFora: 0,
+        minuto: 0,
+        rodando: false
+    };
+
+    atualizarPartida();
+
+    document.getElementById("narracao").innerHTML =
+        "🟢 Partida pronta! Clique em <b>Rodar partida</b>.";
+
+}
+
+
+/* ======================================================
+   ATUALIZAR PLACAR
+====================================================== */
+
+function atualizarPartida() {
+
+    document.getElementById("casa").textContent =
+        partida.casa;
+
+    document.getElementById("fora").textContent =
+        partida.fora;
+
+    document.getElementById("golsCasa").textContent =
+        partida.golsCasa;
+
+    document.getElementById("golsFora").textContent =
+        partida.golsFora;
+
+    document.getElementById("minuto").textContent =
+        partida.minuto;
+
+}
+
+
+/* ======================================================
+   NARRAÇÃO
+====================================================== */
+
+function lance(texto) {
+
+    const box =
+        document.getElementById("narracao");
+
+    const div =
+        document.createElement("div");
+
+    div.className = "lance";
+
+    div.innerHTML =
+        `<strong>${partida.minuto}'</strong> ${texto}`;
+
+    box.appendChild(div);
+
+    box.scrollTop = box.scrollHeight;
+}
+
+
+/* ======================================================
+   ESCOLHER JOGADOR
+====================================================== */
+
+function escolherJogador(clube) {
+
+    const elenco = nomes[clube];
+
+    return elenco[
+        Math.floor(Math.random() * elenco.length)
+    ];
+
+}
+
+
+/* ======================================================
+   RODAR PARTIDA
+====================================================== */
+
+function rodarPartida() {
+
+    if (partida.rodando) {
+        return;
+    }
+
+    partida.rodando = true;
+
+    document.getElementById("narracao").innerHTML = "";
+
+    lance("🟢 COMEÇA A PARTIDA!");
+
+    intervalo = setInterval(() => {
+
+        partida.minuto +=
+            Math.floor(Math.random() * 4) + 1;
+
+        if (partida.minuto >= 90) {
+
+            partida.minuto = 90;
+
+            atualizarPartida();
+
+            clearInterval(intervalo);
+
+            intervalo = null;
+
+            finalizarPartida();
+
+            return;
+        }
+
+        const evento = Math.random();
+
+        if (evento < 0.07) {
+
+            if (Math.random() < .5) {
+
+                partida.golsCasa++;
+
+                const jogador =
+                    escolherJogador(partida.casa);
+
+                lance(
+                    `⚽ <b>GOOOOOOOL!</b> ${partida.casa}!<br>
+                    ${jogador} colocou a bola na rede!`
+                );
+
+            } else {
+
+                partida.golsFora++;
+
+                const jogador =
+                    escolherJogador(partida.fora);
+
+                lance(
+                    `⚽ <b>GOOOOOOOL!</b> ${partida.fora}!<br>
+                    ${jogador} marcou!`
+                );
+
+            }
+
+        } else if (evento < .16) {
+
+            const time =
+                Math.random() < .5
+                    ? partida.casa
+                    : partida.fora;
+
+            lance(
+                `🔥 Grande chance do ${time}!`
+            );
+
+        } else if (evento < .22) {
+
+            const time =
+                Math.random() < .5
+                    ? partida.casa
+                    : partida.fora;
+
+            lance(
+                `🧤 Defesaça do goleiro do ${time}!`
+            );
+
+        } else if (evento < .27) {
+
+            const time =
+                Math.random() < .5
+                    ? partida.casa
+                    : partida.fora;
+
+            lance(
+                `🟨 Cartão amarelo para ${time}.`
+            );
+
+        }
+
+        atualizarPartida();
+
+    }, 300);
+
+}
+
+
+/* ======================================================
+   FINALIZAR PARTIDA
+====================================================== */
+
+function finalizarPartida() {
+
+    partida.rodando = false;
+
+    lance("🏁 <b>FIM DE JOGO!</b>");
+
+    atualizarTabela(
+        partida.casa,
+        partida.fora,
+        partida.golsCasa,
+        partida.golsFora
+    );
+
+    renderTabela();
+}
+
+
+/* ======================================================
+   ATUALIZAR TABELA
+====================================================== */
+
+function atualizarTabela(casa, fora, golsCasa, golsFora) {
+
+    const a = tabela[casa];
+    const b = tabela[fora];
+
+    a.j++;
+    b.j++;
+
+    a.gp += golsCasa;
+    a.gc += golsFora;
+
+    b.gp += golsFora;
+    b.gc += golsCasa;
+
+    if (golsCasa > golsFora) {
+
+        a.v++;
+        a.pts += 3;
+        b.d++;
+
+    } else if (golsFora > golsCasa) {
+
+        b.v++;
+        b.pts += 3;
+        a.d++;
+
+    } else {
+
+        a.e++;
+        b.e++;
+
+        a.pts++;
+        b.pts++;
+    }
+
+    a.sg = a.gp - a.gc;
+    b.sg = b.gp - b.gc;
+
+}
+
+
+/* ======================================================
+   RENDERIZAR TABELA
+====================================================== */
+
+function renderTabela() {
+
+    const ranking =
+        Object.values(tabela).sort((a,b) => {
+
+            return (
+                b.pts - a.pts ||
+                b.sg - a.sg ||
+                b.gp - a.gp
+            );
+
+        });
+
+    const tbody =
+        document.getElementById("tabela");
+
+    tbody.innerHTML = "";
+
+    ranking.forEach((time,index) => {
+
+        const tr =
+            document.createElement("tr");
+
+        tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${time.nome}</td>
+            <td><b>${time.pts}</b></td>
+            <td>${time.j}</td>
+            <td>${time.v}</td>
+            <td>${time.e}</td>
+            <td>${time.d}</td>
+            <td>${time.sg}</td>
+        `;
+
+        tbody.appendChild(tr);
+
+    });
+
+}
+
+
+/* ======================================================
+   MOSTRAR CLUBE
+====================================================== */
+
+function mostrarClube() {
+
+    const clube =
+        document.getElementById("selecionarClube").value;
+
+    const elenco =
+        nomes[clube];
+
+    const t =
+        titulos[clube];
+
+    let html = `
+
+        <h2>⚽ ${clube}</h2>
+
+        <h3 style="margin-bottom:12px">
+            🏆 Títulos
+        </h3>
+
+        <div class="trofeus">
+
+            <div class="trofeu">
+                <strong>${t[0]}</strong>
+                Brasileirão
+            </div>
+
+            <div class="trofeu">
+                <strong>${t[1]}</strong>
+                Libertadores
+            </div>
+
+            <div class="trofeu">
+                <strong>${t[2]}</strong>
+                Copa do Brasil
+            </div>
+
+            <div class="trofeu">
+                <strong>${t[3]}</strong>
+                Mundial
+            </div>
+
+        </div>
+
+        <br>
+
+        <h3 style="margin-bottom:12px">
+            👥 Elenco
+        </h3>
+    `;
+
+    elenco.forEach((jogador,index) => {
+
+        const overall =
+            Math.max(
+                70,
+                forca[clube] -
+                Math.floor(Math.random() * 10)
+            );
+
+        html += `
+
+            <div class="player">
+
+                <span>
+                    ${index === 0 ? "🧤" : "⚽"}
+                    ${jogador}
+                </span>
+
+                <span class="rating">
+                    ⭐ ${overall}
+                </span>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("clubeInfo").innerHTML =
+        html;
+
+}
+
+
+/* ======================================================
+   SIMULAR RODADA
+====================================================== */
+
+function simularRodada() {
+
+    const usados = [];
+
+    while (usados.length < 20) {
+
+        const time =
+            clubes[
+                Math.floor(Math.random() * clubes.length)
+            ];
+
+        if (!usados.includes(time)) {
+            usados.push(time);
+        }
+
+    }
+
+    for (let i = 0; i < 20; i += 2) {
+
+        const casa = usados[i];
+        const fora = usados[i + 1];
+
+        const golsCasa =
+            Math.floor(Math.random() * 4);
+
+        const golsFora =
+            Math.floor(Math.random() * 4);
+
+        atualizarTabela(
+            casa,
+            fora,
+            golsCasa,
+            golsFora
+        );
+    }
+
+    renderTabela();
+
+    alert("⚡ Rodada simulada!");
+}
+
+
+/* ======================================================
+   RESETAR
+====================================================== */
+
+function resetar() {
+
+    if (intervalo) {
+        clearInterval(intervalo);
+        intervalo = null;
+    }
+
+    criarTabela();
+
+    partida = {
+        casa: "Flamengo",
+        fora: "Palmeiras",
+        golsCasa: 0,
+        golsFora: 0,
+        minuto: 0,
+        rodando: false
+    };
+
+    atualizarPartida();
+
+    renderTabela();
+
+    document.getElementById("narracao").innerHTML =
+        "🟢 Jogo resetado.";
+
+}
+
+
+/* ======================================================
+   CRIAR SELECT
+====================================================== */
+
+const select =
+    document.getElementById("selecionarClube");
+
+clubes.forEach(clube => {
+
+    const option =
+        document.createElement("option");
+
+    option.value = clube;
+    option.textContent = clube;
+
+    select.appendChild(option);
+
+});
+
+
+/* ======================================================
+   INICIAR
+====================================================== */
+
+criarTabela();
+
+renderTabela();
+
+mostrarClube();
+
+novaPartida();
+
+</script>
+
+</body>
+</html>
